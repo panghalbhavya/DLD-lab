@@ -1,0 +1,71 @@
+#! /opt/homebrew/Cellar/icarus-verilog/13.0/bin/vvp
+:ivl_version "13.0 (stable)" "(v13_0)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/system.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_sys.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_textio.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/v2005_math.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/va_math.vpi";
+S_0x1038744b0 .scope module, "tb5" "tb5" 2 1;
+ .timescale 0 0;
+v0xae7054140_0 .net "error", 0 0, L_0x10387c1f0;  1 drivers
+v0xae70541e0_0 .var "in", 3 0;
+v0xae7054280_0 .var "p", 0 0;
+S_0x103872960 .scope module, "uut" "even_parity_check" 2 5, 3 1 0, S_0x1038744b0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 4 "in";
+    .port_info 1 /INPUT 1 "p";
+    .port_info 2 /OUTPUT 1 "error";
+L_0x10387bd20 .functor XOR 1, L_0x10387bb80, L_0x10387bc80, C4<0>, C4<0>;
+L_0x10387bf70 .functor XOR 1, L_0x10387bd20, L_0x10387be50, C4<0>, C4<0>;
+L_0x10387c100 .functor XOR 1, L_0x10387bf70, L_0x10387c060, C4<0>, C4<0>;
+L_0x10387c1f0 .functor XOR 1, L_0x10387c100, v0xae7054280_0, C4<0>, C4<0>;
+v0x103872ae0_0 .net *"_ivl_1", 0 0, L_0x10387bb80;  1 drivers
+v0x103872bb0_0 .net *"_ivl_11", 0 0, L_0x10387c060;  1 drivers
+v0x10387b740_0 .net *"_ivl_12", 0 0, L_0x10387c100;  1 drivers
+v0x10387b7e0_0 .net *"_ivl_3", 0 0, L_0x10387bc80;  1 drivers
+v0x10387b880_0 .net *"_ivl_4", 0 0, L_0x10387bd20;  1 drivers
+v0x10387b920_0 .net *"_ivl_7", 0 0, L_0x10387be50;  1 drivers
+v0x10387b9c0_0 .net *"_ivl_8", 0 0, L_0x10387bf70;  1 drivers
+v0x10387ba60_0 .net "error", 0 0, L_0x10387c1f0;  alias, 1 drivers
+v0xae7054000_0 .net "in", 3 0, v0xae70541e0_0;  1 drivers
+v0xae70540a0_0 .net "p", 0 0, v0xae7054280_0;  1 drivers
+L_0x10387bb80 .part v0xae70541e0_0, 3, 1;
+L_0x10387bc80 .part v0xae70541e0_0, 2, 1;
+L_0x10387be50 .part v0xae70541e0_0, 1, 1;
+L_0x10387c060 .part v0xae70541e0_0, 0, 1;
+    .scope S_0x1038744b0;
+T_0 ;
+    %vpi_call 2 8 "$dumpfile", "even_parity_check.vcd" {0 0 0};
+    %vpi_call 2 9 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x1038744b0 {0 0 0};
+    %vpi_call 2 10 "$monitor", "Time=%0t | in=%b | p=%b | error=%b", $time, v0xae70541e0_0, v0xae7054280_0, v0xae7054140_0 {0 0 0};
+    %pushi/vec4 5, 0, 4;
+    %store/vec4 v0xae70541e0_0, 0, 4;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0xae7054280_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 13, 0, 4;
+    %store/vec4 v0xae70541e0_0, 0, 4;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0xae7054280_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 7, 0, 4;
+    %store/vec4 v0xae70541e0_0, 0, 4;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0xae7054280_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 9, 0, 4;
+    %store/vec4 v0xae70541e0_0, 0, 4;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0xae7054280_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call 2 15 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "24_tb.v";
+    "24.v";
