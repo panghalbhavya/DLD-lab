@@ -1,0 +1,65 @@
+#! /opt/homebrew/Cellar/icarus-verilog/13.0/bin/vvp
+:ivl_version "13.0 (stable)" "(v13_0)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 9;
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/system.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_sys.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_textio.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/v2005_math.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/va_math.vpi";
+S_0x104e05a30 .scope module, "tb5" "tb5" 2 2;
+ .timescale -9 -9;
+v0x104e0c1e0_0 .net "q", 0 0, L_0x104e0c510;  1 drivers
+v0x104e0c280_0 .net "qo", 0 0, L_0x104e0c670;  1 drivers
+v0x104e0c320_0 .var "r", 0 0;
+v0x104e0c3c0_0 .var "s", 0 0;
+S_0x104e05bb0 .scope module, "uut" "srlatch_nor" 2 5, 3 1 0, S_0x104e05a30;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "s";
+    .port_info 1 /INPUT 1 "r";
+    .port_info 2 /OUTPUT 1 "q";
+    .port_info 3 /OUTPUT 1 "qo";
+L_0x104e0c460 .functor OR 1, v0x104e0c320_0, L_0x104e0c670, C4<0>, C4<0>;
+L_0x104e0c510 .functor NOT 1, L_0x104e0c460, C4<0>, C4<0>, C4<0>;
+L_0x104e0c5c0 .functor OR 1, v0x104e0c3c0_0, L_0x104e0c510, C4<0>, C4<0>;
+L_0x104e0c670 .functor NOT 1, L_0x104e0c5c0, C4<0>, C4<0>, C4<0>;
+v0x104e047d0_0 .net *"_ivl_0", 0 0, L_0x104e0c460;  1 drivers
+v0x104e04880_0 .net *"_ivl_4", 0 0, L_0x104e0c5c0;  1 drivers
+v0x104e04930_0 .net "q", 0 0, L_0x104e0c510;  alias, 1 drivers
+v0x104e049d0_0 .net "qo", 0 0, L_0x104e0c670;  alias, 1 drivers
+v0x104e0c0a0_0 .net "r", 0 0, v0x104e0c320_0;  1 drivers
+v0x104e0c140_0 .net "s", 0 0, v0x104e0c3c0_0;  1 drivers
+    .scope S_0x104e05a30;
+T_0 ;
+    %vpi_call 2 8 "$dumpfile", "srlatch.vcd" {0 0 0};
+    %vpi_call 2 9 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x104e05a30 {0 0 0};
+    %vpi_call 2 10 "$monitor", "Time=%0t | s=%b r=%b | q=%b qo=%b", $time, v0x104e0c3c0_0, v0x104e0c320_0, v0x104e0c1e0_0, v0x104e0c280_0 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x104e0c3c0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x104e0c320_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x104e0c3c0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x104e0c320_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x104e0c3c0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x104e0c320_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x104e0c3c0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x104e0c320_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call 2 15 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "2_tb.v";
+    "2.v";

@@ -1,0 +1,85 @@
+#! /opt/homebrew/Cellar/icarus-verilog/13.0/bin/vvp
+:ivl_version "13.0 (stable)" "(v13_0)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/system.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_sys.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_textio.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/v2005_math.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/va_math.vpi";
+S_0x100b25d40 .scope module, "tb1" "tb1" 2 1;
+ .timescale 0 0;
+v0x738c283c0_0 .var "a", 0 0;
+v0x738c28460_0 .net "and_out", 0 0, L_0x100b2a8d0;  1 drivers
+v0x738c28500_0 .var "b", 0 0;
+v0x738c285a0_0 .net "nand_out", 0 0, L_0x100b2aa30;  1 drivers
+v0x738c28640_0 .net "nor_out", 0 0, L_0x100b2aae0;  1 drivers
+v0x738c286e0_0 .net "notb_out", 0 0, L_0x100b2ab50;  1 drivers
+v0x738c28780_0 .net "or_out", 0 0, L_0x100b2a980;  1 drivers
+v0x738c28820_0 .net "xnor_out", 0 0, L_0x100b2ac30;  1 drivers
+v0x738c288c0_0 .net "xor_out", 0 0, L_0x100b2abc0;  1 drivers
+S_0x100b25ec0 .scope module, "uut" "gate_logic" 2 4, 3 1 0, S_0x100b25d40;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /OUTPUT 1 "and_out";
+    .port_info 3 /OUTPUT 1 "or_out";
+    .port_info 4 /OUTPUT 1 "nand_out";
+    .port_info 5 /OUTPUT 1 "nor_out";
+    .port_info 6 /OUTPUT 1 "notb_out";
+    .port_info 7 /OUTPUT 1 "xor_out";
+    .port_info 8 /OUTPUT 1 "xnor_out";
+L_0x100b2a8d0 .functor AND 1, v0x738c283c0_0, v0x738c28500_0, C4<1>, C4<1>;
+L_0x100b2a980 .functor OR 1, v0x738c283c0_0, v0x738c28500_0, C4<0>, C4<0>;
+L_0x100b2aa30 .functor NAND 1, v0x738c283c0_0, v0x738c28500_0, C4<1>, C4<1>;
+L_0x100b2aae0 .functor NOR 1, v0x738c283c0_0, v0x738c28500_0, C4<0>, C4<0>;
+L_0x100b2ab50 .functor NOT 1, v0x738c28500_0, C4<0>, C4<0>, C4<0>;
+L_0x100b2abc0 .functor XOR 1, v0x738c283c0_0, v0x738c28500_0, C4<0>, C4<0>;
+L_0x100b2ac30 .functor XNOR 1, v0x738c283c0_0, v0x738c28500_0, C4<0>, C4<0>;
+v0x100b22850_0 .net "a", 0 0, v0x738c283c0_0;  1 drivers
+v0x100b22930_0 .net "and_out", 0 0, L_0x100b2a8d0;  alias, 1 drivers
+v0x100b2a6e0_0 .net "b", 0 0, v0x738c28500_0;  1 drivers
+v0x738c28000_0 .net "nand_out", 0 0, L_0x100b2aa30;  alias, 1 drivers
+v0x738c280a0_0 .net "nor_out", 0 0, L_0x100b2aae0;  alias, 1 drivers
+v0x738c28140_0 .net "notb_out", 0 0, L_0x100b2ab50;  alias, 1 drivers
+v0x738c281e0_0 .net "or_out", 0 0, L_0x100b2a980;  alias, 1 drivers
+v0x738c28280_0 .net "xnor_out", 0 0, L_0x100b2ac30;  alias, 1 drivers
+v0x738c28320_0 .net "xor_out", 0 0, L_0x100b2abc0;  alias, 1 drivers
+    .scope S_0x100b25d40;
+T_0 ;
+    %vpi_call 2 17 "$dumpfile", "gate_logic.vcd" {0 0 0};
+    %vpi_call 2 18 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x100b25d40 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x738c283c0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x738c28500_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x738c283c0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x738c28500_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x738c283c0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x738c28500_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x738c283c0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x738c28500_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x738c283c0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x738c28500_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call 2 24 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "1_tb.v";
+    "1.v";

@@ -1,0 +1,45 @@
+$date
+	Thu Apr 16 11:25:12 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ns
+$end
+$scope module tb5 $end
+$var wire 1 ! qo $end
+$var wire 1 " q $end
+$var reg 1 # r $end
+$var reg 1 $ s $end
+$scope module uut $end
+$var wire 1 " q $end
+$var wire 1 ! qo $end
+$var wire 1 # r $end
+$var wire 1 $ s $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+0$
+0#
+x"
+x!
+$end
+#10
+1!
+0"
+1#
+#20
+1"
+0!
+0#
+1$
+#30
+0"
+1#
+#40
